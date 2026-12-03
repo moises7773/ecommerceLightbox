@@ -1,0 +1,65 @@
+:root{
+    --white: #FFFFFF;
+    --black: #000000;
+    --grey-950: #1D2026;
+    --grey-500: #69707D;
+    --grey-300: #C3CAD9;
+    --grey-100: #E4E9F2;
+    --grey-50: #F6F8FD;
+    --orange-500: #FF7E1B;
+    --orange-300: #FFAB6A;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    font-family:"Kumbh Sans", sans-serif;;
+}
+
+.text-preset-1{
+    font-weight: 700;
+    font-size: 2.75rem;
+    line-height: 4rem;
+    letter-spacing: 0;
+}
+.text-preset-2{
+    font-weight: 1.75rem;
+    line-height: 2rem;
+    letter-spacing: 0px;
+    font-weight: 700;
+}
+
+.text-preset-3{
+    font-size: 1rem;
+    line-height: 1.625rem;
+    letter-spacing: 0px;
+}
+.bold{
+    font-weight: 700;
+}
+.regular{
+    font-weight: 500;
+}
+
+.text-preset-4{
+    font-size: 1rem;
+    line-height: 1.625rem;
+    letter-spacing: 0;
+}
+
+.text-preset-5{
+    font-size: 0.8125rem;
+    line-height: 1rem ;
+    letter-spacing: 0.125;
+    font-weight: 700;
+}
+
+.text-preset-6{
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.125rem;
+    font-weight: 700;
+}
