@@ -6,12 +6,6 @@ const cartSlice = createSlice({
         productosCarrito: [
             //cada que enviemos un producto al carrito tendremos que definir el nombre del producto
             //su precio, su descuento y la cantidad a enviar
-            {
-                nombre: "Fall Limited Edition Sneakers",
-                precio: 250,
-                descuento: 50,
-                cantidad: 1, 
-            }
         ]
     },
     reducers:{

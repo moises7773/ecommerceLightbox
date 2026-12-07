@@ -55,32 +55,14 @@ function Popover ({buttonRef}){
             
             <div>
                 <ul className={style.containUl}>
-                    {productsOfCart.map(function(element){
-                        //ya sabemos que hay un producto en el carrito sin embago hay que acceder a la imagenThumbnail del producto que se encuentra en otro slice
-                        //para eso buscaremos al mismo producto en productSOfCartlice
-                        const productThumbnail = allProducts.find(function(elementProduct){
-                            return elementProduct.nombre === element.nombre
-                        })
-                        return(
-                            <li key={element.nombre}>
-                                <img src={productThumbnail.imagenThumbnail[0]} alt="" />
-                                
-                                <div>
-                                    <h3 className="text-preset-3 regular grey-500">{element.nombre}</h3>
-                                    <p>
-                                        <data className="text-preset-3 regular grey-500" value={element.precio*(element.descuento/100)}>{`$${element.precio*(element.descuento/100)}`}</data>
-                                        <span className="text-preset-3 regular grey-500" aria-hidden="true">x</span>
-                                        <data className="text-preset-3 regular black" value={element.precio*(1 - element.descuento/100)*element.cantidad}>{`$${element.precio*(1 - element.descuento/100)*element.cantidad}`}</data>
-                                    </p>
-                                </div>
-
-                                <button type="button" aria-label={`eliminar ${element.nombre} del carrito`}>
-                                    <img src={trash} alt="" aria-hidden="true"/>
-                                </button>
-                            </li>)
-                    })}
+                {productsOfCart.map(function (element) {
+                    return (
+                    <li key={element.nombre}>
+                        {element.nombre}
+                    </li>
+                    );
+                })}
                 </ul>
-
             </div>
 
         </div>)

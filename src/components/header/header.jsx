@@ -5,10 +5,10 @@ import avatar from "../../assets/image-avatar.png"
 import style from "./header.module.css"
 import close from "../../assets/icon-close.svg"
 import { useState, useEffect, useRef } from "react"
-
 import Popover from "./components/popoverCart/popover.jsx"
-
 import { useSelector } from "react-redux"
+
+
 export default function Header() {
     const headerRef = useRef(null);
     const logoRef = useRef(null);
@@ -70,7 +70,7 @@ export default function Header() {
         }
         const amount = products.reduce(function(acum, element){
             return acum = acum + element.cantidad
-        })
+        }, 0)
         return amount
     })
     //esta referencia se le enviara como prop al popover para que sepa donde esta el boton del carrito
@@ -82,7 +82,7 @@ export default function Header() {
     }
     
 
-    
+
     return (
     <>
     {popoverIsOpen && <Popover buttonRef={buttonCartRef}></Popover>}
