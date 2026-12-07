@@ -1,0 +1,24 @@
+.div{
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.5rem;
+    border-radius: 0.625rem;
+    width: min(22.5rem , 95vw);
+    min-height: 16rem;
+    box-shadow: 0 20px 50px -20px rgb(29 32 38 / 25%);
+    z-index: 100;
+    
+}
+
+.h2{
+    padding-bottom: 1.5rem;
+    border-bottom: 2px var(--grey-100) solid;
+    padding-left: 0.75rem;
+}
+.containUl{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}

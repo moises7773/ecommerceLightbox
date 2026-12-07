@@ -53,7 +53,7 @@ body{
 .text-preset-5{
     font-size: 0.8125rem;
     line-height: 1rem ;
-    letter-spacing: 0.125;
+    letter-spacing: 0.125rem;
     font-weight: 700;
 }
 
@@ -62,4 +62,11 @@ body{
     line-height: 1rem;
     letter-spacing: 0.125rem;
     font-weight: 700;
+}
+
+.grey-500{
+    color: var(--grey-500);
+}
+.black{
+    color: var(--black);
 }

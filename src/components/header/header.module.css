@@ -1,0 +1,87 @@
+.header{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: clamp(1rem, 4vw ,4rem);
+    padding: 2rem;
+    max-width: 70rem;
+    margin-inline: auto;
+    border-bottom: var(--grey-100) 2px solid;
+}
+.ul{
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    gap: clamp(1rem, 2vw ,2rem);
+}
+.logo{
+    height: 1.5rem;
+}
+.cartImage{
+    height: 1.5rem;
+}
+.imageAvatar{
+    width: clamp(1.5rem , 6.5vw , 3rem);
+    aspect-ratio: 1/1;
+}
+.a{
+    border-radius: 9999999px;
+}
+.div{
+    justify-self: end;
+    display: flex;
+    flex-direction: row;
+    gap: clamp(1.5rem , 6.5vw , 3rem);
+    margin-left: auto;
+}
+.div > button{
+    all: unset;
+    cursor: pointer;
+}
+.div > button:focus-visible{
+    outline: 2px solid var(--grey-100);
+}
+.buttonMenu{
+    all: unset;
+    cursor: pointer;
+    width: 1rem;
+    aspect-ratio: 1;
+}
+.buttonMenu:focus-visible{
+    outline: 2px solid var(--grey-100);
+}
+
+.ulMenuOpen{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: start;
+    justify-content: start;
+}
+
+.buttonMenu{
+    width: 1rem;
+    aspect-ratio: 1;
+}
+.divMenuOpen{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgb(0 0 0 / 55%);
+}
+
+.navOpen{
+    width: min(70vw, 19rem);
+    background-color: var(--white);
+    height: 100%;
+    padding: 2rem 1.5rem;
+}
+
+.navOpen > button{
+    all: unset;
+    cursor: pointer;
+}
+.navOpen > button:focus-visible{
+    border: 2px solid black;
+}
