@@ -63,6 +63,7 @@ export default function Header() {
         return () => observer.disconnect();
     }, [])
     //esta constante nos ayudara a determinar cuantos elementos hay dentro del carrito
+    //teniamos un error, cuando no se le asigna ningun valor inicial al reduce y solo hay un elemento reduce retorna todo el objeto, intentando renderizar todo amount, pero no se pueden renderizar todos los elementps de un objeto
     const countElement = useSelector(function(state){
         const products =  state.cart.productosCarrito;
         if(products.length == 0){
@@ -116,15 +117,7 @@ export default function Header() {
         {!isCompact && navOpen}
         <div  ref={actionsRef} className={style.div}>
             <button onClick={togglePopover} ref={buttonCartRef} type="button" aria-label="abrir carrito" style={{position: "relative"}}>
-                {countElement !== 0 && (<span style={{
-                    borderRadius: "9999px",
-                    backgroundColor: "var(--orange-500)",
-                    color: "var(--white)",
-                    fontSize: "12px",
-                    position: "absolute",
-                    top: "0px",
-                    right: "0px"
-                }}>{countElement}</span>)}
+                {countElement !== 0 && (<span className={style.contadorCarrito}>{countElement}</span>)}
                 <img className={style.cartImage} src={cart} alt="" aria-hidden="true"/>
             </button>
             <a className={style.a} href="#" aria-label="ir a perfil">

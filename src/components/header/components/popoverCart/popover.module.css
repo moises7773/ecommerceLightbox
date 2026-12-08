@@ -19,6 +19,55 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
     flex-grow: 1;
+    padding: 1.5rem;
+
+}
+
+.imageLi{
+    width: 3.125rem;
+    border-radius: 0.25rem;
+}
+
+.elementList{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.elementList > div {
+    max-width: 14rem;
+}
+.elementList > button {
+    all: unset;
+    cursor: pointer;
+}
+
+.elementList > button:focus-visible{
+        outline: 2px solid var(--grey-100);
+}
+
+.buttonCheckout{
+    all: unset;
+    cursor: pointer;
+    background-color: var(--orange-500);
+    padding-block: 1rem;
+    text-align: center;
+    width: calc(100% - 3rem);
+    margin-inline: auto;
+    border-radius: 0.625rem;
+
+}
+.buttonCheckout:focus-visible{
+    outline: 2px solid var(--grey-100);
+}
+.containCart{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    
+
 }

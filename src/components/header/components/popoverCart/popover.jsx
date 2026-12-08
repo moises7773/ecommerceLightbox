@@ -1,7 +1,8 @@
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import trash from "../../../../assets/icon-delete.svg"
 import { useLayoutEffect, useRef, useState } from "react"
 import style from "./popover.module.css"
+import { removeProductToCart } from "../../../../redux/slices/cartSlice";
 
 function Popover ({buttonRef}){
     const popoverRef = useRef(null);
@@ -22,9 +23,9 @@ function Popover ({buttonRef}){
         //obtenemos la posicion del button
         const buttonposition = buttonRef.current.getBoundingClientRect()
         const topPopover = buttonposition.top + buttonposition.height + 32
-        const leftPopover = buttonposition.left + (buttonposition.width/2) - (popoverPosition.width/2);
+        const leftPopover = Math.min(buttonposition.left + (buttonposition.width/2) - (popoverPosition.width/2), window.innerWidth - popoverPosition.width - 16);
         const margin = (window.innerWidth - popoverPosition.width)/2;
-        const idealLeft = (leftPopover + popoverPosition.width > window.innerWidth) ? (margin) : (leftPopover)
+        const idealLeft = (leftPopover < margin) ? (margin) : (leftPopover)
         setPositionPopover({top: topPopover, left: idealLeft})
 
     }, [])
@@ -33,6 +34,8 @@ function Popover ({buttonRef}){
         top: `${positionPopoverState.top}px`,
         left: `${ positionPopoverState.left}px`,
     }
+    //constante para funcionar
+    const dispatch = useDispatch()
 
     //los dos tipos de renderizado que tendremos 
     if(productsOfCart.length === 0){
@@ -42,7 +45,7 @@ function Popover ({buttonRef}){
                 <h2  className={`text-preset-3 bold black ${style.h2}`}>Cart</h2>
             </header>
             <div  className={style.containUl}>
-                <p className={`text-preset-3 bold grey-500 `}>Your cart is empty.</p>
+                <p style={{textAlign: "center"}} className={`text-preset-3 bold grey-500 `}>Your cart is empty.</p>
             </div>
         </div>
         )
@@ -53,16 +56,34 @@ function Popover ({buttonRef}){
                 <h2 className={`text-preset-3 bold black ${style.h2}`}>Cart</h2>
             </header>
             
-            <div>
+            <div className={style.containCart}>
                 <ul className={style.containUl}>
-                {productsOfCart.map(function (element) {
-                    return (
-                    <li key={element.nombre}>
-                        {element.nombre}
-                    </li>
-                    );
-                })}
+                    {productsOfCart.map(function(element){
+                        //ya sabemos que hay un producto en el carrito sin embago hay que acceder a la imagenThumbnail del producto que se encuentra en otro slice
+                        //para eso buscaremos al mismo producto en productSOfCartlice
+                        const productThumbnail = allProducts.find(function(elementProduct){
+                            return elementProduct.nombre === element.nombre
+                        })
+                        return(
+                            <li className={style.elementList} key={element.nombre}>
+                                <img className={style.imageLi} src={productThumbnail.imagenThumbnail[0]} alt="" />
+                                
+                                <div>
+                                    <h3 className="text-preset-3 regular grey-500">{element.nombre}</h3>
+                                    <p>
+                                        <data className="text-preset-3 regular grey-500" value={element.precio*(element.descuento/100)}>{`$${element.precio*(element.descuento/100)}   `}</data>
+                                        <span className="text-preset-3 regular grey-500" aria-hidden="true">x</span>
+                                        <data className="text-preset-3 regular black" value={element.precio*(1 - element.descuento/100)*element.cantidad}>{`   $${element.precio*(1 - element.descuento/100)*element.cantidad}`}</data>
+                                    </p>
+                                </div>
+
+                                <button onClick={()=>{dispatch(removeProductToCart(element.nombre))}} className="" type="button" aria-label={`eliminar ${element.nombre} del carrito`}>
+                                    <img src={trash} alt="" aria-hidden="true"/>
+                                </button>
+                            </li>)
+                    })}
                 </ul>
+                <button className={style.buttonCheckout}>Checkout</button>
             </div>
 
         </div>)

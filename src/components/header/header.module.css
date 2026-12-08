@@ -34,6 +34,7 @@
     flex-direction: row;
     gap: clamp(1.5rem , 6.5vw , 3rem);
     margin-left: auto;
+    align-items: center;
 }
 .div > button{
     all: unset;
@@ -84,4 +85,14 @@
 }
 .navOpen > button:focus-visible{
     border: 2px solid black;
+}
+.contadorCarrito {
+  border-radius: 9999px;
+  background-color: var(--orange-500);
+  color: var(--white);
+  position: absolute;
+  top: -0.1rem;
+  right: -0.5rem;
+  padding-inline: 0.375rem;
+  font-size: 0.625rem;
 }
