@@ -4,7 +4,7 @@
     justify-content: start;
     align-items: center;
     gap: clamp(1rem, 4vw ,4rem);
-    padding: 2rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
     max-width: 70rem;
     margin-inline: auto;
     border-bottom: var(--grey-100) 2px solid;

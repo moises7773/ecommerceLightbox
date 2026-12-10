@@ -10,7 +10,7 @@ const cartSlice = createSlice({
                 nombre: "Fall Limited Edition Sneakers",
                 precio: 250,
                 descuento: 50,
-                cantidad: 1, 
+                cantidad: 0, 
             }
         ]
     }, 
