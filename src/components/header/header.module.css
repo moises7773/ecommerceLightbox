@@ -8,6 +8,10 @@
     max-width: 70rem;
     margin-inline: auto;
     border-bottom: var(--grey-100) 2px solid;
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background-color: var(--white);
 }
 .ul{
     list-style: none;

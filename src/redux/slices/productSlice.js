@@ -37,7 +37,7 @@ const productSlice = createSlice({
            if(!product){
             throw new Error("No se recibió ningún producto");
            }
-           if(!product.nombre || typeof product.nombre !== "string" || product.name.trim() === ""){
+           if(!product.nombre || typeof product.nombre !== "string" || product.nombre.trim() === ""){
             throw new Error("el producto debe ser un nombre unico no vacio");
            }
            if(!product.descripcion){

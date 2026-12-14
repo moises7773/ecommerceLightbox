@@ -87,7 +87,7 @@ export default function Header() {
     return (
     <>
     {popoverIsOpen && <Popover buttonRef={buttonCartRef}></Popover>}
-
+    
     {isMenuOpen  && (<>
     <div className={style.divMenuOpen} onClick={(e)=>{
         e.stopPropagation()

@@ -28,6 +28,9 @@ export default function DetailsProduct({product}){
     }
     function addProductFromCart(event){
       event.preventDefault();
+      if(productCounter === 0){
+        return
+      }
       dispatch(addTocart({
         nombre: productoDetails.nombre, 
         precio: productoDetails.precio,

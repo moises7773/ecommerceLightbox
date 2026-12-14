@@ -56,3 +56,9 @@
     background-color: var(--black); /* el color que quieras */
     mask: url("../../assets/icon-cart.svg") center / contain no-repeat;
 }
+
+@media (width >= 64rem){
+    .sectionContain{
+            max-width: 28rem;
+    }
+}

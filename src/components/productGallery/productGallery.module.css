@@ -1,0 +1,97 @@
+.figure{
+    position: relative;
+    width: 100%;
+    height: 18.75rem;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.figure img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+
+}
+.buttonFigure {
+    position: absolute;
+    outline: none;
+    border: none;
+    background-color: var(--white);
+    border-radius: 999999px;
+    width: 2.5rem;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 50%;
+}
+.buttonFigure:focus-visible{
+    outline: 2px solid var(--grey-500);
+}
+.decreaseButton{
+    left: 0px;
+    padding: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.increaseButton{
+    right: 0px;
+    padding: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.imageGallery{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    list-style: none;
+    gap: 2rem;
+    border: 2px solid transparent;
+    overflow: hidden;
+}
+.imageGallery button{
+    outline: none;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    appearance: none;
+}
+.imageGallery button:focus-visible{
+    outline: 2px solid var(--grey-500);
+    outline-offset: -2px;
+}
+.imageElement{
+    aspect-ratio: 1/1;
+    border-radius: 0.625rem;
+    overflow: hidden;
+}
+.imageGallery img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+@media (width < 64rem){
+    .nav{
+        display: none;
+    }
+}
+
+@media (width >= 64rem){
+    .sectionImage{
+    max-width: 28rem ;
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+}
