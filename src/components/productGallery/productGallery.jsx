@@ -1,9 +1,13 @@
-import { useState } from "react"
-import next from "../../assets/icon-next.svg"
-import previous from "../../assets/icon-previous.svg"
+import { useEffect, useState } from "react"
 import style from "./productGallery.module.css"
+import { useLightbox } from "../../contextLighbox/contextLightbox.jsx";
 
-export default function ProductGallery ({imageThumbnail, imageJpg}){
+export default function ProductGallery ({imageThumbnail, imageJpg, ligthBox = false, children = undefined}){
+    const {toggleLightbox, activateLightbox} = useLightbox()
+
+    useEffect(function(){
+        console.log(activateLightbox);
+        }, [activateLightbox])
     if(!imageThumbnail){
         throw new Error("las imagenes thumbnail estan vacias")
     }
@@ -20,14 +24,16 @@ export default function ProductGallery ({imageThumbnail, imageJpg}){
     
     const [selectedIndex, setSelectedIndex] = useState(0)
     //nos ayudara a aumetar el indice de las imagenes 
-    function increaseIndex(){
+    function increaseIndex(event){
+        event.stopPropagation()
         setSelectedIndex(function(state){
             return (state + 1) % imageJpg.length;
 
         })
     }
     //cambiara la imgen a la anterior
-    function decreaseIndex(){
+    function decreaseIndex(event){
+        event.stopPropagation()
         setSelectedIndex(function(state){
             if(state === 0){
                 return state
@@ -100,19 +106,21 @@ export default function ProductGallery ({imageThumbnail, imageJpg}){
             </>)
         } 
     }
+    
     return(<>
     <section className={style.sectionImage}aria-label="galeria del producto">
-        <figure className={style.figure}>
-            <button className={`${style.decreaseButton} ${style.buttonFigure}`} onClick={decreaseIndex} type="button" aria-label="ver imagen anterior"><img src={previous} alt="" /></button>
-            <img style={optimalImagePositioning()} src={imageJpg[selectedIndex]} alt={`Sneaker edición limitada, vista ${selectedIndex + 1}`} />
-            <button className={`${style.increaseButton} ${style.buttonFigure}`} onClick={increaseIndex} type="button" aria-label="ver imagen siguiente"> <img src={next} alt="" /></button>
+        {children}
+        <figure className={style.figure} >
+            <button className={`${style.decreaseButton} ${style.buttonFigure} ${ligthBox ? style.lightboxButtonLeft : "" }`} onClick={(event)=>{decreaseIndex(event)}} type="button" aria-label="ver imagen anterior"><span className={style.spanIzquierdo} aria-hidden="true"></span></button>
+            <button onClick={!ligthBox ? toggleLightbox : undefined} className={style.principalbutton}><img style={optimalImagePositioning()} src={imageJpg[selectedIndex]} alt={`Sneaker edición limitada, vista ${selectedIndex + 1}`} /></button>
+            <button className={`${style.increaseButton} ${style.buttonFigure} ${ligthBox ? style.lightboxButtonRight : "" }`} onClick={(event)=>{increaseIndex(event)}} type="button" aria-label="ver imagen siguiente"> <span className={style.spanDerecho} aria-hidden="true"></span> </button>
         </figure>
         <nav className={style.nav} aria-label="Miniaturas del producto">
             <ul className={style.imageGallery}>
                 {imageThumbnail.map(function(element, indice){
                     return(
                     <li className={style.imageElement} key={indice} style={indice - selectedIndex === 0 ? {border: "2px solid var(--orange-500)"} : undefined }>
-                         <button  onClick={() => {goToIndex(indice)}} type="button" aria-label={`Ver imagen ${indice + 1} de ${imageThumbnail.length}`} aria-current={indice === selectedIndex ? "true" : undefined}>
+                         <button style={{cursor:"pointer"}} onClick={() => {goToIndex(indice)}} type="button" aria-label={`Ver imagen ${indice + 1} de ${imageThumbnail.length}`} aria-current={indice === selectedIndex ? "true" : undefined}>
                             <img src={element} alt="" />
                             {styleElementList(indice)}
                          </button>

@@ -2,16 +2,53 @@
     position: relative;
     width: 100%;
     height: 18.75rem;
-    overflow: hidden;
     border-radius: 1rem;
 }
-
-.figure img {
+.sectionImage{
+    position: relative;
+}
+.principalbutton{
+    outline: none;
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
+    
+}
+.principalbutton img{
+    border-radius: 1rem;
+}
+.principalbutton:focus-visible{
+    outline: 2px solid var(--grey-500);
+    outline-offset: -2px;
+}
+.figure img{
     object-fit: cover;
     width: 100%;
     height: 100%;
     object-position: center;
+}
+.spanIzquierdo{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    display: inline-block;
+    background-color: var(--black);
+    mask: url("../../assets/icon-previous.svg") center / contain no-repeat; 
+}
+.spanDerecho{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    display: inline-block;
+    background-color: var(--black);
+    mask: url("../../assets/icon-next.svg") center / contain no-repeat;
+}
 
+.spanDerecho:hover, .spanIzquierdo:hover{
+    background-color: var(--orange-500);
 }
 .buttonFigure {
     position: absolute;
@@ -80,6 +117,8 @@
     height: 100%;
     display: block;
 }
+
+
 @media (width < 64rem){
     .nav{
         display: none;
@@ -94,4 +133,16 @@
     flex-direction: column;
     gap: 2rem;
 }
+.buttonFigure{
+    display: none;
+}
+}
+
+.lightboxButtonLeft{
+    display: flex;
+    transform: translateX(-50%);
+}
+.lightboxButtonRight{
+    display: flex;
+    transform: translateX(50%);
 }
